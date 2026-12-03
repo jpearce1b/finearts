@@ -1,0 +1,39 @@
+#include <CapacitiveSensor.h>
+
+CapacitiveSensor touchSensor = CapacitiveSensor(4, 2);
+
+long threshold = 300;
+long releaseThreshold = 150;
+
+bool touched = false;
+bool debug = false;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  long value = touchSensor.capacitiveSensor(30);
+
+  // Display raw sensor values for calibration
+  if (debug) {
+    Serial.println(value);
+  }
+
+  // New touch detected
+  if (value >= threshold && !touched) {
+    touched = true;
+
+    if (!debug) {
+      Serial.println(1);
+    }
+  }
+
+  // Touch released
+  if (value <= releaseThreshold && touched) {
+    touched = false;
+  }
+
+  delay(20);
+}
