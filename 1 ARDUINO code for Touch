@@ -6,7 +6,6 @@ long threshold = 300;
 long releaseThreshold = 150;
 
 bool touched = false;
-bool debug = false;
 
 void setup() {
   Serial.begin(9600);
@@ -16,24 +15,20 @@ void loop() {
 
   long value = touchSensor.capacitiveSensor(30);
 
-  // Display raw sensor values for calibration
-  if (debug) {
-    Serial.println(value);
-  }
+  // Continuously print raw sensor readings
+  Serial.print("Touch: ");
+  Serial.println(value);
 
-  // New touch detected
+  // Detect a new touch
   if (value >= threshold && !touched) {
     touched = true;
-
-    if (!debug) {
-      Serial.println(1);
-    }
+    Serial.println(1);
   }
 
-  // Touch released
-  if (value <= releaseThreshold && touched) {
+  // Detect release
+  if (value >= 0 && value <= releaseThreshold) {
     touched = false;
   }
 
-  delay(20);
+  delay(50);
 }
